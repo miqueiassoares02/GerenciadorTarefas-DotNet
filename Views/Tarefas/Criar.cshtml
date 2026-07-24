@@ -1,0 +1,25 @@
+﻿@model GerenciadorTarefas.Models.Tarefa
+@{
+    ViewData["Title"] = "Nova Tarefa";
+}
+
+<div class="container py-4" style="max-width: 500px;">
+    <div class="card border-0 shadow-sm p-4 rounded-3">
+        <h4 class="fw-bold mb-3">Nova Tarefa</h4>
+        <form asp-action="Criar" method="post">
+            <div class="mb-3">
+                <label asp-for="Titulo" class="form-label fw-semibold">Título</label>
+                <input asp-for="Titulo" class="form-control" placeholder="Ex: Estudar C#" />
+                <span asp-validation-for="Titulo" class="text-danger small"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Descricao" class="form-label fw-semibold">Descrição</label>
+                <textarea asp-for="Descricao" class="form-control" rows="3" placeholder="Detalhes opcionais..."></textarea>
+            </div>
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-light">Cancelar</a>
+                <button type="submit" class="btn btn-primary px-4">Salvar</button>
+            </div>
+        </form>
+    </div>
+</div>
